@@ -1,0 +1,126 @@
+{
+  "$description": "Tokens do Autoverso. Fonte única: tudo em dist/ é gerado daqui por scripts/build.mjs. Formato W3C Design Tokens (DTCG).",
+  "color": {
+    "$type": "color",
+    "obsidiana": { "$value": "#0b0614", "$description": "Fundo do site escuro. A cor de base de toda superfície." },
+    "violeta-profundo": { "$value": "#6b46ff", "$description": "Ação principal: o vidro violeta dos botões e o item escolhido." },
+    "violeta-brilhante": { "$value": "#a78bfa", "$description": "Foco, links, progresso em andamento e texto de destaque sobre o escuro." },
+    "ciano-suave": { "$value": "#64d2c6", "$description": "Concluído e confirmado: progresso no fim, campo válido, aprovado." },
+    "azul-ardosia": { "$value": "#64748b", "$description": "Fios e divisões. Não é cor de texto sobre a obsidiana." },
+    "mineral-quente": { "$value": "#c9b8a7", "$description": "Texto de apoio: legendas, metadados e linhas secundárias." },
+    "marfim": { "$value": "#f7efe6", "$description": "Texto principal no escuro e o painel claro da marca." }
+  },
+  "claro": {
+    "$description": "Tema claro da área do aluno: as cores trocam de papel quando <html data-tema=\"claro\">. Valores ajustados para contraste AA no fundo marfim.",
+    "$type": "color",
+    "marfim": { "$value": "#1b1626", "$description": "Vira a tinta escura." },
+    "obsidiana": { "$value": "#f7efe6", "$description": "Vira o fundo marfim." },
+    "violeta-brilhante": { "$value": "#5b3df0" },
+    "ciano-suave": { "$value": "#0b7268", "$description": "5,09:1 no marfim." },
+    "mineral-quente": { "$value": "#7a5f48" },
+    "azul-ardosia": { "$value": "#5b6577" },
+    "on-surface-muted": { "$value": "#6b6273" }
+  },
+  "role": {
+    "$description": "Papéis semânticos. Componentes usam estes nomes, nunca a cor crua, para que o tema mude num lugar só.",
+    "$type": "color",
+    "surface": { "$value": "{color.obsidiana}", "$description": "Fundo da tela." },
+    "surface-raised": { "$value": "color-mix(in srgb, {color.marfim} 4%, {color.obsidiana})", "$description": "Superfície um degrau acima do fundo." },
+    "on-surface": { "$value": "{color.marfim}", "$description": "Texto principal." },
+    "on-surface-muted": { "$value": "{color.mineral-quente}", "$description": "Texto de apoio." },
+    "border": { "$value": "color-mix(in srgb, {color.azul-ardosia} 55%, transparent)", "$description": "Fio padrão." },
+    "accent": { "$value": "{color.violeta-profundo}", "$description": "Ação principal." },
+    "on-accent": { "$value": "{color.marfim}", "$description": "Texto sobre a ação principal." },
+    "accent-soft": { "$value": "{color.violeta-brilhante}", "$description": "Destaque leve, links." },
+    "focus": { "$value": "{color.violeta-brilhante}", "$description": "Anel de foco do teclado." },
+    "danger": { "$value": "{color.violeta-brilhante}", "$description": "Erro. Sempre com ícone e texto: a paleta não tem vermelho." },
+    "success": { "$value": "{color.ciano-suave}", "$description": "Concluído, válido." }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": { "$value": ["Sora", "Sora Fallback", "ui-sans-serif", "system-ui", "sans-serif"], "$description": "Títulos e marca." },
+      "sans": { "$value": ["Inter", "Inter Fallback", "ui-sans-serif", "system-ui", "sans-serif"], "$description": "Leitura e função." }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400, "$description": "Inter, corpo." },
+      "medium": { "$value": 500, "$description": "Inter em rótulos e ações; Sora em subtítulos." },
+      "semibold": { "$value": 600, "$description": "Sora em títulos." },
+      "bold": { "$value": 700, "$description": "Sora em ênfase pontual." }
+    }
+  },
+  "text": {
+    "$description": "Escala de tamanhos em rem, razão de quarta justa (1,333) acima do corpo. Cada passo leva entrelinha e espaçamento próprios.",
+    "$type": "typography",
+    "legenda": { "$value": { "fontFamily": "{font.family.sans}", "fontWeight": 400, "fontSize": "0.8125rem", "lineHeight": 1.45, "letterSpacing": "0" }, "$description": "Mensagens de campo, metadados." },
+    "apoio": { "$value": { "fontFamily": "{font.family.sans}", "fontWeight": 400, "fontSize": "0.875rem", "lineHeight": 1.5, "letterSpacing": "0" }, "$description": "Linhas de apoio, botões pequenos." },
+    "corpo": { "$value": { "fontFamily": "{font.family.sans}", "fontWeight": 400, "fontSize": "1rem", "lineHeight": 1.6, "letterSpacing": "0" }, "$description": "Texto corrido." },
+    "destaque": { "$value": { "fontFamily": "{font.family.sans}", "fontWeight": 400, "fontSize": "1.0625rem", "lineHeight": 1.55, "letterSpacing": "0" }, "$description": "Texto dentro dos campos, introduções." },
+    "titulo-4": { "$value": { "fontFamily": "{font.family.display}", "fontWeight": 600, "fontSize": "1.333rem", "lineHeight": 1.3, "letterSpacing": "-0.01em" }, "$description": "Título de cartão." },
+    "titulo-3": { "$value": { "fontFamily": "{font.family.display}", "fontWeight": 600, "fontSize": "1.777rem", "lineHeight": 1.2, "letterSpacing": "-0.015em" }, "$description": "Título de seção." },
+    "titulo-2": { "$value": { "fontFamily": "{font.family.display}", "fontWeight": 600, "fontSize": "2.369rem", "lineHeight": 1.1, "letterSpacing": "-0.02em" }, "$description": "Título de página." },
+    "titulo-1": { "$value": { "fontFamily": "{font.family.display}", "fontWeight": 600, "fontSize": "3.157rem", "lineHeight": 1.04, "letterSpacing": "-0.03em" }, "$description": "Topo imersivo." },
+    "vitrine": { "$value": { "fontFamily": "{font.family.display}", "fontWeight": 600, "fontSize": "clamp(3.5rem, 9vw, 7.5rem)", "lineHeight": 0.95, "letterSpacing": "-0.045em" }, "$description": "Uma vez por tela, no máximo: login, landing." }
+  },
+  "radius": {
+    "$type": "dimension",
+    "input": { "$value": "10px", "$description": "Campos de texto em vidro (.glass-input)." },
+    "check": { "$value": "6px", "$description": "Caixa de seleção." },
+    "field": { "$value": "0.875rem", "$description": "Campos sem pílula." },
+    "card": { "$value": "1rem", "$description": "Cartões e linhas destacáveis (.glass-card)." },
+    "surface": { "$value": "1.25rem", "$description": "Cabeçalhos e menus." },
+    "panel": { "$value": "2rem", "$description": "Painéis grandes e cápsulas (.glass-panel)." },
+    "pill": { "$value": "9999px", "$description": "Todo controle: botões, campos do login, interruptores." }
+  },
+  "space": {
+    "$description": "Passo de 4px. Os nomes seguem a escala do Tailwind para não haver tradução.",
+    "$type": "dimension",
+    "1": { "$value": "0.25rem" },
+    "2": { "$value": "0.5rem" },
+    "3": { "$value": "0.75rem" },
+    "4": { "$value": "1rem" },
+    "5": { "$value": "1.25rem" },
+    "6": { "$value": "1.5rem" },
+    "8": { "$value": "2rem" },
+    "10": { "$value": "2.5rem" },
+    "12": { "$value": "3rem" },
+    "16": { "$value": "4rem" },
+    "24": { "$value": "6rem" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control-lg": { "$value": "3.5rem", "$description": "Botão principal e campo das telas de acesso (56px)." },
+    "control-md": { "$value": "2.75rem", "$description": "Botão padrão da área logada (44px), alvo mínimo de toque." },
+    "control-sm": { "$value": "2.25rem", "$description": "Botão pequeno com mouse (36px). Em tela de toque sobe para 44px." },
+    "leitura": { "$value": "68ch", "$description": "Largura máxima de texto corrido." }
+  },
+  "blur": {
+    "$type": "dimension",
+    "glass": { "$value": "24px", "$description": "Painéis, cartões e campos." },
+    "control": { "$value": "14px", "$description": "Controles do formulário (.glass)." },
+    "field": { "$value": "10px", "$description": "Campo em pílula antes da cena WebGL." }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "panel": { "$value": "inset 0 1px 0 color-mix(in srgb, {color.marfim} 6%, transparent), 0 30px 60px -40px rgb(0 0 0 / 0.8)", "$description": "Reflexo de 1px no topo e sombra funda." },
+    "card": { "$value": "inset 0 1px 0 color-mix(in srgb, {color.marfim} 6%, transparent)" },
+    "accent": { "$value": "inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 14px 30px -18px rgb(0 0 0 / 0.9)", "$description": "O vidro violeta." },
+    "accent-hover": { "$value": "0 14px 36px -12px rgb(107 70 255 / 0.85)", "$description": "Brilho violeta do botão principal no hover." }
+  },
+  "duration": {
+    "$type": "duration",
+    "rapida": { "$value": "200ms", "$description": "Hover, borda, cor." },
+    "media": { "$value": "300ms", "$description": "Interruptor, estados de campo." },
+    "lenta": { "$value": "500ms", "$description": "Progresso, troca de tema." },
+    "cena": { "$value": "900ms", "$description": "Desenhos de linha, momentos (aprovado, passe)." }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "entrada": { "$value": [0.2, 0.8, 0.2, 1], "$description": "Algo que chega: troca de tela, painel abrindo." },
+    "desenho": { "$value": [0.65, 0, 0.35, 1], "$description": "Linha que se desenha, barra que enche." },
+    "deslize": { "$value": [0.3, 0.7, 0.2, 1], "$description": "Peça que desliza no lugar: interruptor." },
+    "mola": { "$value": [0.3, 1.5, 0.5, 1], "$description": "Confirmação com pulo: check, selo. Só em momentos." },
+    "cinema": { "$value": [0.16, 1, 0.3, 1], "$description": "Entradas longas de cena: o passe holográfico." }
+  }
+}

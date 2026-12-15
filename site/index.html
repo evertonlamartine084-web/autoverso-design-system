@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoverso Design System</title>
+<meta name="description" content="Cores, tipos, vidro, movimento, componentes e marca do Autoverso.">
+<link rel="icon" href="brand/favicon.svg">
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/autoverso.css">
+<style>
+  /* Só o layout desta página. Tudo de marca vem de css/autoverso.css. */
+  html { background: var(--surface); scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body { margin: 0; }
+  ::selection { background: color-mix(in srgb, var(--color-violeta-profundo) 55%, transparent); color: var(--color-marfim); }
+  a { color: var(--color-violeta-brilhante); text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.8125rem; }
+  p { margin: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- Topo: o painel marfim da marca ---------- */
+  .topo { padding: 0.75rem; }
+  .painel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: min(92svh, 860px);
+    border-radius: var(--radius-panel);
+    background: var(--color-marfim);
+    color: var(--color-obsidiana);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .painel-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .painel-barra img { height: 1.1rem; filter: brightness(0) saturate(100%); opacity: 0.92; }
+  html[data-tema='claro'] .painel-barra img { filter: none; }
+  .versao { font-size: var(--text-legenda); color: color-mix(in srgb, var(--color-obsidiana) 70%, transparent); }
+  .painel-texto { align-self: end; max-width: 40rem; padding-bottom: clamp(1rem, 4vh, 3rem); }
+  .painel h1 {
+    font: 600 var(--text-vitrine) / var(--text-vitrine--line-height) var(--font-display);
+    letter-spacing: var(--text-vitrine--letter-spacing);
+    margin: 0 0 1.5rem;
+  }
+  .painel-lead { font-size: 1.1875rem; line-height: 1.55; max-width: 34rem; color: color-mix(in srgb, var(--color-obsidiana) 82%, transparent); }
+  .painel-acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .painel .av-btn--quiet { color: var(--color-obsidiana); border-color: color-mix(in srgb, var(--color-obsidiana) 18%, transparent); }
+  .painel .av-btn--quiet:hover { background: color-mix(in srgb, var(--color-obsidiana) 6%, transparent); color: var(--color-obsidiana); }
+  .painel-pe { max-width: 34rem; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: var(--text-legenda); color: color-mix(in srgb, var(--color-obsidiana) 72%, transparent); }
+
+  /* O gigante cortado pela borda, com a luz atravessando a fresta. */
+  .o-grande {
+    position: absolute;
+    z-index: -1;
+    width: clamp(32rem, 66vw, 58rem);
+    right: clamp(-12rem, -7vw, -3rem);
+    bottom: clamp(-26rem, -30vw, -12rem);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .o-grande .anel { fill: var(--color-obsidiana); }
+  .o-grande .feixe { stroke-dasharray: 1; stroke-dashoffset: 1; animation: feixe 1.6s 0.35s var(--ease-desenho) forwards; }
+  .o-grande .halo { opacity: 0; animation: halo 1.2s 1.4s ease-out forwards; transform-origin: 242px 242px; }
+  .o-grande .respira { transition: opacity 0.6s ease; }
+  @keyframes feixe { to { stroke-dashoffset: 0; } }
+  @keyframes halo { to { opacity: 1; } }
+  @media (max-width: 700px) {
+    .o-grande { width: 15rem; right: -2rem; bottom: auto; top: 4.5rem; }
+    .painel-texto { padding-top: 17rem; }
+  }
+
+  /* ---------- Corpo: índice à esquerda, conteúdo à direita ---------- */
+  .corpo { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); max-width: 76rem; margin: 0 auto; padding: 5rem clamp(1.25rem, 4vw, 3rem) 8rem; }
+  .indice { position: sticky; top: 2rem; align-self: start; display: flex; flex-direction: column; gap: 2rem; }
+  .indice ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+  .indice a {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.375rem 0;
+    color: var(--on-surface-muted);
+    font-size: var(--text-apoio);
+    transition: color var(--duration-rapida);
+  }
+  .indice a::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-violeta-brilhante); opacity: 0; scale: 0.4; transition: opacity var(--duration-rapida), scale var(--duration-media) var(--ease-mola); }
+  .indice a:hover { color: var(--on-surface); }
+  .indice a[aria-current='true'] { color: var(--on-surface); }
+  .indice a[aria-current='true']::before { opacity: 1; scale: 1; }
+  @media (max-width: 900px) {
+    .corpo { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
+    .indice { top: 0; z-index: 5; margin: 0 calc(-1 * clamp(1.25rem, 4vw, 3rem)); padding: 0.75rem clamp(1.25rem, 4vw, 3rem); background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); flex-direction: row; align-items: center; justify-content: space-between; }
+    .indice ol { flex-direction: row; overflow-x: auto; gap: 1.25rem; scrollbar-width: none; }
+    .indice a { white-space: nowrap; }
+    .indice a::before { display: none; }
+    .indice .av-switch > span:last-child { display: none; }
+  }
+
+  main section { padding-top: 1rem; margin-bottom: 7rem; }
+  .av main section > h2 { font: 600 var(--text-titulo-2) / var(--text-titulo-2--line-height) var(--font-display); letter-spacing: var(--text-titulo-2--letter-spacing); margin-bottom: 1.25rem; }
+  .intro { max-width: 38rem; color: var(--on-surface-muted); font-size: var(--text-destaque); line-height: var(--text-destaque--line-height); margin-bottom: 3rem; }
+  h3.sub { font: 600 var(--text-titulo-4) / var(--text-titulo-4--line-height) var(--font-display); margin: 3.5rem 0 1.25rem; }
+  .fios { list-style: none; margin: 0; padding: 0; }
+  .fios > li { padding: 1.25rem 0; border-top: 1px solid color-mix(in srgb, var(--color-marfim) 9%, transparent); }
+  .fios > li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-marfim) 9%, transparent); }
+
+  /* Princípios */
+  .principio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0.5rem 2.5rem; }
+  .principio h3 { font: 600 1.0625rem / 1.4 var(--font-display); }
+  .principio p { color: var(--on-surface-muted); font-size: var(--text-apoio); margin-top: 0.375rem; }
+  .exemplos { display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--text-apoio); }
+  .exemplos span { display: flex; gap: 0.625rem; align-items: baseline; }
+  .exemplos i { font-style: normal; flex: 0 0 4.5rem; font-size: var(--text-legenda); color: var(--on-surface-muted); }
+  .exemplos .nao { color: color-mix(in srgb, var(--on-surface) 55%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-violeta-brilhante) 70%, transparent); }
+  @media (max-width: 700px) { .principio { grid-template-columns: 1fr; } }
+
+  /* Cor */
+  .faixas { display: flex; height: 22rem; border-radius: var(--radius-panel); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-marfim) 10%, transparent); }
+  .faixa { position: relative; flex: var(--peso) 1 0; min-width: 0; border: 0; padding: 1.25rem 1rem; text-align: left; font: inherit; cursor: copy; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25rem; transition: flex-grow var(--duration-lenta) var(--ease-entrada); }
+  .faixa:hover, .faixa:focus-visible { flex-grow: calc(var(--peso) + 1.2); }
+  .faixa:focus-visible { outline-offset: -4px; border-radius: 0; }
+  .faixa b { font: 600 0.9375rem/1.2 var(--font-display); }
+  .faixa small { font-size: var(--text-legenda); opacity: 0.78; font-variant-numeric: tabular-nums; }
+  .faixa .copiado { position: absolute; top: 1rem; left: 1rem; font-size: var(--text-legenda); opacity: 0; transition: opacity var(--duration-rapida); }
+  .faixa[data-copiado] .copiado { opacity: 1; }
+  @media (max-width: 700px) {
+    .faixas { flex-direction: column; height: auto; }
+    .faixa { min-height: 4.5rem; flex-direction: row; justify-content: space-between; align-items: flex-end; }
+  }
+  .cores-tabela { width: 100%; border-collapse: collapse; font-size: var(--text-apoio); }
+  .cores-tabela th { text-align: left; font-weight: 500; color: var(--on-surface-muted); padding: 0 1rem 0.75rem 0; font-size: var(--text-legenda); }
+  .cores-tabela td { padding: 1rem 1rem 1rem 0; border-top: 1px solid color-mix(in srgb, var(--color-marfim) 9%, transparent); vertical-align: top; }
+  .cores-tabela td:last-child { padding-right: 0; }
+  .amostra { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-marfim) 14%, transparent); display: inline-flex; align-items: center; justify-content: center; min-width: 3.25rem; height: 2rem; padding: 0 0.625rem; border-radius: var(--radius-pill); font-weight: 600; font-family: var(--font-display); font-size: 0.875rem; }
+  .nota { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nota[data-ok='false'] { color: var(--danger); }
+  .tabela-rola { overflow-x: auto; }
+
+  /* Tipografia */
+  .familias { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .familia { padding: 2rem; }
+  .familia .glifo { font-size: clamp(5rem, 11vw, 8.5rem); line-height: 1; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+  .familia h3 { font: 600 var(--text-titulo-4) / 1.3 var(--font-display); }
+  .familia p { color: var(--on-surface-muted); font-size: var(--text-apoio); margin-top: 0.375rem; }
+  .pesos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.25rem; font-size: 1.0625rem; }
+  @media (max-width: 700px) { .familias { grid-template-columns: 1fr; } }
+  .escala li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; }
+  .escala .meta { font-size: var(--text-legenda); color: var(--on-surface-muted); line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .escala .meta b { display: block; color: var(--on-surface); font-weight: 500; font-size: var(--text-apoio); }
+  .escala .amostra-texto { overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .escala li { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+  /* Vidro: um palco com a fita por trás, e a placa arrastável por cima */
+  .palco { position: relative; height: 30rem; border-radius: var(--radius-panel); overflow: hidden; background: var(--color-obsidiana); border: 1px solid color-mix(in srgb, var(--color-marfim) 8%, transparent); touch-action: none; }
+  html[data-tema='claro'] .palco { background: #ece2d6; }
+  .fita { position: absolute; inset: -20%; pointer-events: none; }
+  .fita::before, .fita::after { content: ""; position: absolute; left: -10%; right: -10%; height: 5.5rem; border-radius: 50%; rotate: -16deg; }
+  .fita::before { top: 44%; background: linear-gradient(90deg, transparent, var(--color-violeta-profundo) 25%, var(--color-violeta-brilhante) 50%, var(--color-ciano-suave) 75%, transparent); filter: blur(1px); opacity: 0.95; }
+  .fita::after { top: 47%; height: 0.15rem; background: linear-gradient(90deg, transparent, var(--color-marfim), transparent); opacity: 0.9; }
+  .palco .placa { position: absolute; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem 1.4rem; cursor: grab; user-select: none; touch-action: none; }
+  .palco .placa:active { cursor: grabbing; }
+  .palco .placa b { font: 600 1rem/1.2 var(--font-display); }
+  .palco .placa small { color: var(--on-surface-muted); font-size: var(--text-legenda); }
+  .palco .placa:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  #placa-panel { width: 17rem; height: 13rem; left: 8%; top: 12%; }
+  #placa-card { width: 13rem; height: 8.5rem; left: 50%; top: 52%; }
+  #placa-input { width: 15rem; height: 3rem; left: 56%; top: 16%; flex-direction: row; align-items: center; padding: 0 1rem; border-radius: var(--radius-input); }
+  .palco-dica { position: absolute; left: 1.25rem; bottom: 1rem; font-size: var(--text-legenda); color: var(--on-surface-muted); }
+  @media (max-width: 700px) { #placa-panel { width: 13rem; height: 10rem; left: 6%; } #placa-input { width: 11rem; left: 40%; top: 4%; } #placa-card { left: 30%; top: 60%; } }
+
+  .receitas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .receitas.fios > li, .receitas.fios > li:last-child { padding: 0; border: 0; }
+  .receitas code { display: block; color: var(--color-violeta-brilhante); margin-bottom: 0.375rem; }
+  .receitas p { font-size: var(--text-apoio); color: var(--on-surface-muted); }
+  @media (max-width: 700px) { .receitas { grid-template-columns: 1fr; } }
+
+  /* Forma e espaço */
+  .raios { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr)); gap: 1rem; }
+  .raio { display: flex; flex-direction: column; gap: 0.75rem; font-size: var(--text-legenda); color: var(--on-surface-muted); }
+  .raio div { height: 5.5rem; border: 1.5px solid color-mix(in srgb, var(--color-violeta-brilhante) 75%, transparent); background: color-mix(in srgb, var(--color-violeta-profundo) 12%, transparent); border-bottom-color: transparent; border-right-color: transparent; }
+  .raio b { display: block; color: var(--on-surface); font-weight: 500; font-size: var(--text-apoio); }
+  .espacos li { display: grid; grid-template-columns: 3rem 5rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.625rem 0; font-size: var(--text-apoio); font-variant-numeric: tabular-nums; }
+  .espacos span:nth-child(2) { color: var(--on-surface-muted); font-size: var(--text-legenda); }
+  .espacos .barra { height: 0.625rem; border-radius: 3px; background: var(--color-violeta-profundo); }
+
+  /* Movimento */
+  .curvas li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; }
+  .curvas h4 { font: 600 1rem/1.3 var(--font-display); }
+  .curvas p { font-size: var(--text-legenda); color: var(--on-surface-muted); margin-top: 0.25rem; }
+  .pista { position: relative; height: 2.75rem; }
+  .pista::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--color-marfim) 12%, transparent); }
+  .pista svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .bolinha { position: absolute; top: 50%; left: 0; width: 0.875rem; height: 0.875rem; margin: -0.4375rem 0 0 -0.4375rem; border-radius: 50%; background: var(--color-violeta-brilhante); box-shadow: 0 0 14px var(--color-violeta-profundo); }
+  @media (max-width: 700px) { .curvas li { grid-template-columns: 1fr auto; } .curvas .pista { grid-column: 1 / -1; grid-row: 2; } }
+  .duracoes { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-top: 1.5rem; font-size: var(--text-apoio); color: var(--on-surface-muted); }
+  .duracoes b { color: var(--on-surface); font-weight: 500; }
+
+  /* Componentes */
+  .comp { background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-violeta-profundo) 14%, transparent), transparent 60%), var(--surface-raised); display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-panel); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-marfim) 10%, transparent); margin-bottom: 1.25rem; }
+  .comp-vivo { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 2.5rem 2rem; }
+  .comp-cabeca { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.5rem 2rem 0; }
+  .comp-cabeca h3 { font: 600 var(--text-titulo-4) / 1.3 var(--font-display); }
+  .comp-cabeca p { font-size: var(--text-apoio); color: var(--on-surface-muted); }
+  .comp-codigo { position: relative; border-top: 1px solid color-mix(in srgb, var(--color-marfim) 8%, transparent); background: color-mix(in srgb, var(--color-obsidiana) 70%, black); }
+  html[data-tema='claro'] .comp-codigo { background: #efe6db; }
+  .comp-codigo pre { margin: 0; padding: 1.25rem 2rem; overflow-x: auto; color: color-mix(in srgb, var(--on-surface) 82%, transparent); line-height: 1.7; }
+  .comp-codigo .av-btn { position: absolute; top: 0.75rem; right: 0.75rem; }
+  .coluna { display: flex; flex-direction: column; gap: 0.25rem; width: min(22rem, 100%); }
+  .progresso-demo { width: min(22rem, 100%); display: flex; flex-direction: column; gap: 0.75rem; font-size: var(--text-apoio); color: var(--on-surface-muted); }
+  .cartoes-demo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
+  .cartoes-demo .glass-card { padding: 1.25rem; text-align: left; font: inherit; color: inherit; }
+  .cartoes-demo b { display: block; font: 600 1rem/1.3 var(--font-display); margin-bottom: 0.25rem; }
+  .cartoes-demo small { color: var(--on-surface-muted); font-size: var(--text-legenda); }
+  @media (max-width: 700px) { .cartoes-demo { grid-template-columns: 1fr; } .comp-vivo { padding: 2rem 1.25rem; } .comp-cabeca, .comp-codigo pre { padding-left: 1.25rem; padding-right: 1.25rem; } }
+
+  /* Marca */
+  .marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .marca { border-radius: var(--radius-panel); overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-marfim) 10%, transparent); }
+  .marca figure { margin: 0; height: 13rem; display: grid; place-items: center; padding: 2rem; }
+  .marca figure img { max-width: 78%; max-height: 100%; }
+  .marca figure.o img { height: 7rem; }
+  .marca .rodape { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; font-size: var(--text-apoio); border-top: 1px solid color-mix(in srgb, var(--color-marfim) 8%, transparent); background: var(--surface-raised); }
+  .marca .rodape span { color: var(--on-surface-muted); font-size: var(--text-legenda); }
+  .no-escuro { background: #0b0614; }
+  .no-marfim { background: #f7efe6; }
+  .no-violeta { background: #6b46ff; }
+  @media (max-width: 700px) { .marcas { grid-template-columns: 1fr; } }
+
+  /* Como usar */
+  .passos { counter-reset: passo; list-style: none; margin: 0; padding: 0; }
+  .passos > li { counter-increment: passo; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 1rem; padding: 1.5rem 0; border-top: 1px solid color-mix(in srgb, var(--color-marfim) 9%, transparent); }
+  .passos > li::before { content: counter(passo); grid-row: span 3; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font: 600 0.875rem/1 var(--font-display); color: var(--color-violeta-brilhante); border: 1px solid color-mix(in srgb, var(--color-violeta-brilhante) 45%, transparent); }
+  .passos h3 { font: 600 1.0625rem/1.4 var(--font-display); }
+  .passos p { color: var(--on-surface-muted); font-size: var(--text-apoio); margin: 0.25rem 0 0.75rem; }
+  .passos pre { margin: 0; padding: 1rem 1.25rem; border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-obsidiana) 70%, black); color: color-mix(in srgb, var(--on-surface) 85%, transparent); overflow-x: auto; line-height: 1.7; }
+  html[data-tema='claro'] .passos pre { background: #efe6db; }
+
+  footer { max-width: 76rem; margin: 0 auto; padding: 3rem clamp(1.25rem, 4vw, 3rem) 4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--on-surface-muted); font-size: var(--text-legenda); border-top: 1px solid color-mix(in srgb, var(--color-marfim) 8%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .o-grande .feixe { animation: none; stroke-dashoffset: 0; }
+    .o-grande .halo { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body class="av">
+
+<header class="topo">
+  <div class="painel">
+    <div class="painel-barra">
+      <img src="brand/wordmark-marfim.svg" alt="Autoverso">
+      <span class="versao">Versão %%VERSION%%</span>
+    </div>
+
+    <svg class="o-grande" viewBox="0 0 484 484" aria-hidden="true">
+      <defs>
+        <linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="242" y1="242" x2="688" y2="-160">
+          <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/>
+          <stop offset="0.28" stop-color="#a78bfa" stop-opacity="0.95"/>
+          <stop offset="0.55" stop-color="#6b46ff" stop-opacity="0.75"/>
+          <stop offset="1" stop-color="#6b46ff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="brilho-dentro" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#6b46ff" stop-opacity="0.32"/>
+          <stop offset="1" stop-color="#6b46ff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="desfoque" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      </defs>
+      <circle class="halo respira" cx="242" cy="242" r="150" fill="url(#brilho-dentro)"/>
+      <g class="respira">
+        <line class="feixe" pathLength="1" x1="242" y1="242" x2="688" y2="-160" stroke="url(#luz)" stroke-width="44" stroke-linecap="round" filter="url(#desfoque)"/>
+        <line class="feixe" pathLength="1" x1="242" y1="242" x2="688" y2="-160" stroke="url(#luz)" stroke-width="10" stroke-linecap="round"/>
+        <line class="feixe" pathLength="1" x1="250" y1="235" x2="688" y2="-160" stroke="#f7efe6" stroke-opacity="0.85" stroke-width="1.6"/>
+      </g>
+      <path class="anel" d="%%O_PATH%%"/>
+    </svg>
+
+    <div class="painel-texto">
+      <h1>Design system</h1>
+      <p class="painel-lead">As sete cores, os dois tipos, o vidro, o movimento e os componentes do Autoverso. Um arquivo de tokens gera o CSS, o tema do Tailwind, o JavaScript e esta página.</p>
+      <div class="painel-acoes">
+        <a class="av-btn av-btn--lg" href="#como-usar">Usar no projeto</a>
+        <a class="av-btn av-btn--lg av-btn--quiet" href="dist/tokens.json" download>Baixar os tokens</a>
+      </div>
+    </div>
+
+    <div class="painel-pe">
+      <span>Paleta Obsidian e tipos da prancha Brand Master 0.6.0</span>
+      <span>Receitas iguais às do hub em produção</span>
+      <span>Contraste AA conferido a cada mudança</span>
+    </div>
+  </div>
+</header>
+
+<div class="corpo">
+  <nav class="indice" aria-label="Seções">
+    <ol>
+      <li><a href="#principios">Princípios</a></li>
+      <li><a href="#cor">Cor</a></li>
+      <li><a href="#tipografia">Tipografia</a></li>
+      <li><a href="#vidro">Vidro</a></li>
+      <li><a href="#forma">Forma e espaço</a></li>
+      <li><a href="#movimento">Movimento</a></li>
+      <li><a href="#componentes">Componentes</a></li>
+      <li><a href="#marca">Marca</a></li>
+      <li><a href="#como-usar">Como usar</a></li>
+    </ol>
+    <label class="av-switch">
+      <input type="checkbox" role="switch" id="tema">
+      <span class="av-switch__trilho glass" aria-hidden="true"></span>
+      <span>Tema claro</span>
+    </label>
+  </nav>
+
+  <main>
+    <!-- ---------------------------------------------------------------- -->
+    <section id="principios">
+      <h2>Princípios</h2>
+      <p class="intro">O que separa uma tela do Autoverso de uma tela genérica. Cada regra veio de uma decisão já tomada no hub.</p>
+      <ul class="fios">
+        <li class="principio">
+          <div><h3>Frase normal, nunca caixa alta</h3><p>Rótulos, títulos e linhas de apoio escritos como se fala. A exceção são os rótulos das telas de acesso.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Suas ferramentas</span><span><i>Assim não</i><span class="nao">SUAS FERRAMENTAS</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>O botão diz o que acontece</h3><p>Verbo e objeto, sem seta. O ✓ só aparece quando a ação deu certo.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Continuar a aula</span><span><i>Assim não</i><span class="nao">Continuar →</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Vírgula e ponto</h3><p>Metadados se separam como numa frase, não com bolinhas.</p></div>
+          <div class="exemplos"><span><i>Assim</i>12 aulas, 3 horas</span><span><i>Assim não</i><span class="nao">12 aulas · 3h</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Nada de sublinhado decorativo</h3><p>O que é clicável se mostra pela borda, pelo fundo ou pela cor do cartão inteiro. Sublinhado só em link dentro de texto corrido.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Borda do cartão acende no hover</span><span><i>Assim não</i><span class="nao">Linha violeta sob o título</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Número só em sequência real</h3><p>Etapas da trilha, passos de um fluxo, episódios. Nunca para enfeitar uma lista de itens soltos.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Etapa 2 da trilha</span><span><i>Assim não</i><span class="nao">01 Ferramentas, 02 Cursos</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Sete cores e nenhuma outra</h3><p>Erro é violeta brilhante com ícone e texto. Sucesso é ciano. Se faltar cor, a resposta é hierarquia, não uma oitava cor.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Violeta brilhante e a mensagem</span><span><i>Assim não</i><span class="nao">Vermelho #ef4444</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Um só vidro</h3><p>A mesma receita em três cantos: painel, cartão e campo. O violeta em vidro é só da ação principal.</p></div>
+          <div class="exemplos"><span><i>Assim</i>.glass-panel, .glass-card</span><span><i>Assim não</i><span class="nao">Sombra cinza em cada cartão</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Movimento responde a quem usa</h3><p>Só o topo anima sozinho. Momentos de verdade, como a compra aprovada, ganham animação de verdade.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Carimbo ao liberar o acesso</span><span><i>Assim não</i><span class="nao">Cada seção subindo ao rolar</span></span></div>
+        </li>
+        <li class="principio">
+          <div><h3>Só fatos confirmados</h3><p>Número, prazo, garantia e depoimento entram quando existem. Dado de exemplo fica marcado como provisório no código.</p></div>
+          <div class="exemplos"><span><i>Assim</i>Turma de lançamento</span><span><i>Assim não</i><span class="nao">Mais de 10 mil alunos</span></span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="cor">
+      <h2>Cor</h2>
+      <p class="intro">A paleta Obsidian, aprovada na prancha. Obsidiana e marfim fazem a maior parte da tela; as outras entram em pontos. Clique numa faixa para copiar o hex.</p>
+      <div class="faixas" id="faixas"></div>
+
+      <h3 class="sub">Papel e contraste de cada cor</h3>
+      <div class="tabela-rola">
+        <table class="cores-tabela">
+          <thead><tr><th>Cor</th><th>Para quê</th><th>Na obsidiana</th><th>No marfim</th></tr></thead>
+          <tbody id="cores-linhas"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Papéis semânticos</h3>
+      <p class="intro" style="margin-bottom:1.5rem">Componentes usam o papel, nunca a cor crua. Assim o tema claro troca tudo num lugar só: ligue o interruptor no índice e veja esta página inteira mudar.</p>
+      <div class="tabela-rola">
+        <table class="cores-tabela">
+          <thead><tr><th>Variável</th><th>Aponta para</th><th>Para quê</th></tr></thead>
+          <tbody id="papeis-linhas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="tipografia">
+      <h2>Tipografia</h2>
+      <p class="intro">Sora para títulos e marca, Inter para leitura e função. As duas vêm do próprio site, só o conjunto latino, com fontes de reserva ajustadas para o texto não pular quando elas chegam.</p>
+      <div class="familias">
+        <div class="familia glass-panel">
+          <div class="glifo" style="font-family:var(--font-display);font-weight:600">Ag</div>
+          <h3>Sora</h3>
+          <p>Títulos e marca. Médio em subtítulos, seminegrito em títulos, negrito só em ênfase pontual.</p>
+          <div class="pesos" style="font-family:var(--font-display)"><span style="font-weight:500">Médio 500</span><span style="font-weight:600">Seminegrito 600</span><span style="font-weight:700">Negrito 700</span></div>
+        </div>
+        <div class="familia glass-panel">
+          <div class="glifo" style="font-family:var(--font-sans);font-weight:400">Ag</div>
+          <h3>Inter</h3>
+          <p>Leitura e função. Regular no corpo, médio em rótulos e ações.</p>
+          <div class="pesos"><span style="font-weight:400">Regular 400</span><span style="font-weight:500">Médio 500</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Escala</h3>
+      <p class="intro" style="margin-bottom:1.5rem">Quarta justa (1,333) acima do corpo. Cada passo traz a própria entrelinha e o próprio espaçamento: títulos grandes fecham as letras, o corpo respira.</p>
+      <ul class="fios escala" id="escala"></ul>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="vidro">
+      <h2>Vidro</h2>
+      <p class="intro">O material da marca. Uma receita só: escuro translúcido com um pouco de marfim, fio fino na borda, reflexo de 1px no topo e desfoque do que passa por trás. Arraste as placas sobre a fita.</p>
+      <div class="palco" id="palco">
+        <div class="fita" aria-hidden="true"></div>
+        <div class="placa glass-panel" id="placa-panel" tabindex="0" aria-label="Painel de vidro, arraste ou use as setas"><b>Painel</b><small>.glass-panel, canto de 32px</small></div>
+        <div class="placa glass-card" id="placa-card" tabindex="0" aria-label="Cartão de vidro, arraste ou use as setas"><b>Cartão</b><small>.glass-card, canto de 16px</small></div>
+        <div class="placa glass-input" id="placa-input" tabindex="0" aria-label="Campo de vidro, arraste ou use as setas"><small>Buscar aulas, cursos, ferramentas</small></div>
+        <span class="palco-dica">Com o teclado: foque uma placa e use as setas.</span>
+      </div>
+      <ul class="receitas fios">
+        <li><code>.glass-panel</code><p>Painéis grandes, cápsulas, laterais. Sombra funda abaixo.</p></li>
+        <li><code>.glass-card</code><p>Cartões e linhas destacáveis. Se for link ou botão, levanta 2px e a borda acende.</p></li>
+        <li><code>.glass-input</code><p>Campos de texto da área logada. Borda violeta no foco.</p></li>
+      </ul>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="forma">
+      <h2>Forma e espaço</h2>
+      <p class="intro">Todo controle é pílula. Superfícies ganham canto pelo tamanho: quanto maior a peça, mais redondo o canto, para a curva parecer a mesma de longe.</p>
+      <div class="raios" id="raios"></div>
+      <h3 class="sub">Espaçamento</h3>
+      <p class="intro" style="margin-bottom:1rem">Passo de 4px, com os mesmos nomes da escala do Tailwind.</p>
+      <ul class="fios espacos" id="espacos"></ul>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="movimento">
+      <h2>Movimento</h2>
+      <p class="intro">Cinco curvas, cada uma com um trabalho. Toque numa para ver. Com "reduzir movimento" ligado no sistema, tudo vira troca direta.</p>
+      <ul class="fios curvas" id="curvas"></ul>
+      <div class="duracoes" id="duracoes"></div>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="componentes">
+      <h2>Componentes</h2>
+      <p class="intro">Em CSS puro, com o markup acessível. No hub, os mesmos componentes existem em React (Button, TextField, Switch, Checkbox, ProgressBar).</p>
+
+      <div class="comp">
+        <div class="comp-cabeca"><h3>Botão</h3><p>Principal em vidro violeta, fantasma e discreto. Um principal por tela.</p></div>
+        <div class="comp-vivo">
+          <button class="av-btn av-btn--lg" id="btn-demo"><span>Salvar alterações</span><svg class="av-btn__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button class="av-btn av-btn--ghost">Ver o curso</button>
+          <button class="av-btn av-btn--quiet">Agora não</button>
+          <button class="av-btn av-btn--sm av-btn--ghost">Pequeno</button>
+          <button class="av-btn" disabled>Indisponível</button>
+        </div>
+        <div class="comp-codigo"><pre><code>&lt;button class="av-btn av-btn--lg"&gt;Salvar alterações&lt;/button&gt;
+&lt;button class="av-btn av-btn--ghost"&gt;Ver o curso&lt;/button&gt;
+&lt;button class="av-btn av-btn--quiet"&gt;Agora não&lt;/button&gt;
+&lt;!-- estados: data-status="loading" | "success" --&gt;</code></pre><button class="av-btn av-btn--sm av-btn--ghost copiar">Copiar</button></div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-cabeca"><h3>Campo</h3><p>Pílula com rótulo que sobe no foco. Erro em violeta brilhante, com texto dizendo como resolver.</p></div>
+        <div class="comp-vivo">
+          <div class="coluna">
+            <div class="av-field" id="campo-email">
+              <input id="email" type="email" placeholder=" " autocomplete="off" aria-describedby="email-msg">
+              <label for="email">E-mail</label>
+              <svg class="av-field__ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <p class="av-field__msg" id="email-msg" aria-live="polite">Digite um e-mail para ver os estados.</p>
+          </div>
+        </div>
+        <div class="comp-codigo"><pre><code>&lt;div class="av-field"&gt;   &lt;!-- data-error | data-valid --&gt;
+  &lt;input id="email" type="email" placeholder=" " aria-describedby="email-msg"&gt;
+  &lt;label for="email"&gt;E-mail&lt;/label&gt;
+&lt;/div&gt;
+&lt;p class="av-field__msg" id="email-msg" aria-live="polite"&gt;&lt;/p&gt;</code></pre><button class="av-btn av-btn--sm av-btn--ghost copiar">Copiar</button></div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-cabeca"><h3>Interruptor e caixa de seleção</h3><p>Trilho de vidro que se enche de violeta. Interruptor liga na hora; caixa confirma num envio.</p></div>
+        <div class="comp-vivo" style="gap:2.5rem">
+          <label class="av-switch"><input type="checkbox" role="switch" checked><span class="av-switch__trilho glass" aria-hidden="true"></span><span>Lembrar dos encontros</span></label>
+          <label class="av-check"><input type="checkbox"><span class="av-check__caixa glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Li e aceito os termos</span></label>
+        </div>
+        <div class="comp-codigo"><pre><code>&lt;label class="av-switch"&gt;
+  &lt;input type="checkbox" role="switch"&gt;
+  &lt;span class="av-switch__trilho glass" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span&gt;Lembrar dos encontros&lt;/span&gt;
+&lt;/label&gt;</code></pre><button class="av-btn av-btn--sm av-btn--ghost copiar">Copiar</button></div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-cabeca"><h3>Progresso</h3><p>Fino. Violeta enquanto anda, ciano quando termina.</p></div>
+        <div class="comp-vivo">
+          <div class="progresso-demo">
+            <span id="progresso-rotulo">Trilha Primeiros passos, 40%</span>
+            <div class="av-progress" id="progresso" role="progressbar" aria-labelledby="progresso-rotulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+            <input type="range" min="0" max="100" value="40" id="progresso-controle" aria-label="Ajustar o progresso" style="width:100%;margin:0;accent-color:var(--color-violeta-profundo)">
+          </div>
+        </div>
+        <div class="comp-codigo"><pre><code>&lt;div class="av-progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"&gt;
+  &lt;span style="width:40%"&gt;&lt;/span&gt;
+&lt;/div&gt;   &lt;!-- data-done no fim: fica ciano --&gt;</code></pre><button class="av-btn av-btn--sm av-btn--ghost copiar">Copiar</button></div>
+      </div>
+
+      <div class="comp">
+        <div class="comp-cabeca"><h3>Cartão de opção</h3><p>Escolha com vidro tingido de violeta, como no primeiro acesso.</p></div>
+        <div class="comp-vivo">
+          <div class="cartoes-demo" role="radiogroup" aria-label="Seu nível com IA">
+            <button class="glass-card" role="radio" aria-checked="false" data-on="false"><b>Começando agora</b><small>Nunca usei IA no trabalho</small></button>
+            <button class="glass-card" role="radio" aria-checked="true" data-on="true"><b>Já uso às vezes</b><small>Conheço o básico</small></button>
+            <button class="glass-card" role="radio" aria-checked="false" data-on="false"><b>Uso todo dia</b><small>Quero ir mais fundo</small></button>
+          </div>
+        </div>
+        <div class="comp-codigo"><pre><code>&lt;button class="glass-card" role="radio" aria-checked="true" data-on="true"&gt;…&lt;/button&gt;</code></pre><button class="av-btn av-btn--sm av-btn--ghost copiar">Copiar</button></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="marca">
+      <h2>Marca</h2>
+      <p class="intro">Use os arquivos daqui, sem redesenhar nem recolorir. O O é o anel com a fresta a −42°, a mesma geometria da cena das telas de acesso.</p>
+      <div class="marcas">
+        <div class="marca"><figure class="no-escuro"><img src="brand/wordmark-marfim.svg" alt="Assinatura Autoverso em marfim"></figure><div class="rodape">Assinatura <a href="brand/wordmark-marfim.svg" download>Baixar SVG</a></div></div>
+        <div class="marca"><figure class="no-escuro"><img src="brand/wordmark-fresta-marfim.svg" alt="Assinatura Autoverso com a fresta, em marfim"></figure><div class="rodape">Assinatura com fresta <a href="brand/wordmark-fresta-marfim.svg" download>Baixar SVG</a></div></div>
+        <div class="marca"><figure class="o no-marfim"><img src="brand/o-obsidiana.svg" alt="O da marca em obsidiana"></figure><div class="rodape">O em obsidiana <a href="brand/o-obsidiana.svg" download>Baixar SVG</a></div></div>
+        <div class="marca"><figure class="o no-violeta"><img src="brand/o-marfim.svg" alt="O da marca em marfim"></figure><div class="rodape">O em marfim <a href="brand/o-marfim.svg" download>Baixar SVG</a></div></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------- -->
+    <section id="como-usar">
+      <h2>Como usar</h2>
+      <p class="intro">Tudo sai de <code>tokens/autoverso.tokens.json</code>. Mudou ali, roda o build, e CSS, Tailwind, JavaScript e esta página mudam juntos.</p>
+      <ol class="passos">
+        <li><h3>Instale direto do GitHub</h3><p>O pacote é privado, então entra pelo repositório.</p><pre><code>npm install github:evertonlamartine084-web/autoverso-design-system</code></pre></li>
+        <li><h3>Com Tailwind v4, importe o tema</h3><p>Ganha <code>bg-obsidiana</code>, <code>text-titulo-2</code>, <code>rounded-panel</code>, <code>ease-entrada</code> e os papéis como <code>text-on-surface-muted</code>.</p><pre><code>@import "tailwindcss";
+@import "@autoverso/design-system/tailwind.css";
+@import "@autoverso/design-system/autoverso.css";</code></pre></li>
+        <li><h3>Sem Tailwind, só o CSS</h3><p>Variáveis, fontes, vidro e componentes. Ponha a classe <code>av</code> no body.</p><pre><code>&lt;link rel="stylesheet" href="node_modules/@autoverso/design-system/css/autoverso.css"&gt;</code></pre></li>
+        <li><h3>No JavaScript, os valores finais</h3><p>Para gráficos, canvas, WebGL e e-mails, onde variável CSS não chega.</p><pre><code>import { tokens } from '@autoverso/design-system'
+tokens.color['violeta-profundo'] // '#6b46ff'</code></pre></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span>Autoverso Design System %%VERSION%%</span>
+  <span>Página gerada pelos próprios tokens</span>
+</footer>
+
+<script type="module">
+  import { tokens, meta } from './dist/tokens.js'
+
+  const $ = (s, el = document) => el.querySelector(s)
+  const h = (tag, attrs = {}, html = '') => Object.assign(document.createElement(tag), attrs, html ? { innerHTML: html } : {})
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)')
+  const desc = (path) => meta.find((m) => m.path === path)?.description ?? ''
+  const fmt = (n) => n.toFixed(2).replace('.', ',')
+
+  // ---------- Contraste ----------
+  const lum = (hex) => {
+    const n = parseInt(hex.slice(1), 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0)
+  }
+  const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+
+  // ---------- Cor ----------
+  const NOMES = { obsidiana: 'Obsidiana', 'violeta-profundo': 'Violeta profundo', 'violeta-brilhante': 'Violeta brilhante', 'ciano-suave': 'Ciano suave', 'azul-ardosia': 'Azul ardósia', 'mineral-quente': 'Mineral quente', marfim: 'Marfim' }
+  const PESO = { obsidiana: 5, marfim: 3, 'violeta-profundo': 2, 'mineral-quente': 1.5, 'violeta-brilhante': 1.3, 'ciano-suave': 1.1, 'azul-ardosia': 1 }
+  const { obsidiana, marfim } = tokens.color
+  for (const [k, hex] of Object.entries(tokens.color)) {
+    const tinta = contraste(hex, obsidiana) > contraste(hex, marfim) ? obsidiana : marfim
+    const b = h('button', { className: 'faixa', type: 'button', style: `--peso:${PESO[k]};background:${hex};color:${tinta}` }, `<span class="copiado">Copiado</span><b>${NOMES[k]}</b><small>${hex.toUpperCase()}</small>`)
+    b.setAttribute('aria-label', `${NOMES[k]}, ${hex}. Copiar`)
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(hex) } catch {}
+      b.dataset.copiado = ''
+      setTimeout(() => delete b.dataset.copiado, 1200)
+    })
+    $('#faixas').append(b)
+
+    const nota = (bg) => { const r = contraste(hex, bg); if (hex === bg) return '<span class="av-legenda">mesma cor</span>'; return r >= 4.5 ? `<span class="nota">${fmt(r)}:1</span>` : `<span class="nota" data-ok="false">${fmt(r)}:1</span><br><span class="av-legenda">só fundo ou fio</span>` }
+    $('#cores-linhas').append(h('tr', {}, `<td><span class="amostra" style="background:${hex};color:${tinta}">Aa</span></td><td><b style="font-weight:500">${NOMES[k]}</b><br><span class="av-legenda">${desc('color.' + k)}</span></td><td>${nota(obsidiana)}</td><td>${nota(marfim)}</td>`))
+  }
+  for (const m of meta.filter((m) => m.path.startsWith('role.'))) {
+    const [, nome] = m.path.split('.')
+    const alvo = String(tokens.role[nome]).match(/^#/) ? Object.entries(tokens.color).find(([, v]) => v === tokens.role[nome])?.[0] : null
+    $('#papeis-linhas').append(h('tr', {}, `<td><code>${m.cssVar}</code></td><td><span class="amostra" style="min-width:2rem;width:2rem;padding:0;background:var(${m.cssVar});border:1px solid color-mix(in srgb, var(--color-marfim) 15%, transparent)"></span> <span class="av-legenda">${alvo ? NOMES[alvo] : 'mistura'}</span></td><td class="av-legenda">${m.description}</td>`))
+  }
+
+  // ---------- Escala tipográfica ----------
+  const FRASES = {
+    vitrine: 'Autoverso', 'titulo-1': 'Primeiros passos com IA', 'titulo-2': 'Continue de onde parou', 'titulo-3': 'Ferramentas do ecossistema', 'titulo-4': 'Máquina de Conteúdo',
+    destaque: 'Crie carrosséis prontos a partir de uma ideia, com roteiro, imagens e revisão em cada etapa.',
+    corpo: 'A trilha leva você do primeiro prompt até automações que rodam sozinhas, uma aula por vez.',
+    apoio: '12 aulas, 3 horas, iniciante', legenda: 'Use pelo menos 8 caracteres.',
+  }
+  for (const nome of ['vitrine', 'titulo-1', 'titulo-2', 'titulo-3', 'titulo-4', 'destaque', 'corpo', 'apoio', 'legenda']) {
+    const t = tokens.text[nome]
+    const tamanho = String(t.fontSize).startsWith('clamp') ? 'fluido' : `${Math.round(parseFloat(t.fontSize) * 16)}px`
+    const estilo = `font-family:${t.fontFamily.replaceAll('"', "'")};font-weight:${t.fontWeight};font-size:${nome === 'vitrine' ? 'clamp(2.75rem,7vw,5.5rem)' : t.fontSize};line-height:${t.lineHeight};letter-spacing:${t.letterSpacing}`
+    $('#escala').append(h('li', {}, `<div class="meta"><b>${nome}</b>${tamanho}, ${String(t.lineHeight).replace('.', ',')}<br>${desc('text.' + nome)}</div><div class="amostra-texto" style="${estilo}">${FRASES[nome]}</div>`))
+  }
+
+  // ---------- Raios e espaço ----------
+  const px = (v) => (v.endsWith('rem') ? parseFloat(v) * 16 : parseFloat(v))
+  for (const [nome, v] of Object.entries(tokens.radius).sort((a, b) => px(a[1]) - px(b[1]))) {
+    $('#raios').append(h('div', { className: 'raio' }, `<div style="border-top-left-radius:${nome === 'pill' ? '4rem' : v}"></div><span><b>${nome}</b>${nome === 'pill' ? 'inteiro' : px(v) + 'px'}</span>`))
+  }
+  for (const [nome, v] of Object.entries(tokens.space)) {
+    $('#espacos').append(h('li', {}, `<span>${nome}</span><span>${parseFloat(v) * 16}px</span><span class="barra" style="width:${v}"></span>`))
+  }
+
+  // ---------- Curvas ----------
+  const NOMES_CURVA = { entrada: 'Entrada', desenho: 'Desenho', deslize: 'Deslize', mola: 'Mola', cinema: 'Cinema' }
+  for (const [nome, curva] of Object.entries(tokens.easing)) {
+    const [x1, y1, x2, y2] = curva.match(/[\d.]+/g).map(Number)
+    const li = h('li', {}, `<div><h4>${NOMES_CURVA[nome]}</h4><p>${desc('easing.' + nome)}</p></div><div class="pista"><span class="bolinha"></span></div><button class="av-btn av-btn--sm av-btn--ghost" type="button">Ver</button>`)
+    const bola = $('.bolinha', li)
+    $('button', li).setAttribute('aria-label', `Ver a curva ${NOMES_CURVA[nome]}`)
+    $('button', li).addEventListener('click', () => {
+      const ida = bola.dataset.lado !== 'fim'
+      bola.dataset.lado = ida ? 'fim' : 'inicio'
+      bola.animate([{ left: ida ? '0%' : '100%' }, { left: ida ? '100%' : '0%' }], { duration: reduz.matches ? 1 : 900, easing: curva, fill: 'forwards' })
+    })
+    $('#curvas').append(li)
+  }
+  for (const [nome, v] of Object.entries(tokens.duration)) {
+    $('#duracoes').append(h('span', {}, `<b>${{ rapida: 'Rápida', media: 'Média', lenta: 'Lenta', cena: 'Cena' }[nome] ?? nome}, ${v}.</b> ${desc('duration.' + nome)}`))
+  }
+
+  // ---------- Tema ----------
+  const tema = $('#tema')
+  const salvo = localStorage.getItem('av-ds-tema')
+  if (salvo === 'claro') { document.documentElement.dataset.tema = 'claro'; tema.checked = true }
+  tema.addEventListener('change', () => {
+    const aplicar = () => {
+      if (tema.checked) document.documentElement.dataset.tema = 'claro'
+      else delete document.documentElement.dataset.tema
+      localStorage.setItem('av-ds-tema', tema.checked ? 'claro' : 'escuro')
+    }
+    document.startViewTransition && !reduz.matches ? document.startViewTransition(aplicar) : aplicar()
+  })
+
+  // ---------- Índice: ponto violeta na seção visível ----------
+  const links = [...document.querySelectorAll('.indice a')]
+  const vistas = new Map()
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => vistas.set(e.target.id, e.isIntersecting))
+    const atual = links.find((a) => vistas.get(a.hash.slice(1)))
+    if (atual) links.forEach((a) => a.setAttribute('aria-current', String(a === atual)))
+  }, { rootMargin: '-25% 0px -65% 0px' })
+  document.querySelectorAll('main section').forEach((s) => io.observe(s))
+
+  // ---------- Luz da fresta: acompanha o mouse de leve ----------
+  const painel = $('.painel')
+  const respira = document.querySelectorAll('.o-grande .respira')
+  if (!reduz.matches) {
+    painel.addEventListener('pointermove', (e) => {
+      const r = painel.getBoundingClientRect()
+      const d = Math.hypot((e.clientX - r.right) / r.width, (e.clientY - r.bottom) / r.height)
+      respira.forEach((g) => (g.style.opacity = String(Math.max(0.55, 1.15 - d * 0.6))))
+    })
+    painel.addEventListener('pointerleave', () => respira.forEach((g) => (g.style.opacity = '')))
+  }
+
+  // ---------- Palco de vidro: arrastar com mouse, toque ou setas ----------
+  const palco = $('#palco')
+  palco.querySelectorAll('.placa').forEach((placa) => {
+    let ini = null
+    const mover = (dx, dy) => {
+      const p = palco.getBoundingClientRect(), b = placa.getBoundingClientRect()
+      const x = Math.min(Math.max(b.left - p.left + dx, -b.width / 2), p.width - b.width / 2)
+      const y = Math.min(Math.max(b.top - p.top + dy, -b.height / 2), p.height - b.height / 2)
+      placa.style.left = x + 'px'; placa.style.top = y + 'px'
+    }
+    placa.addEventListener('pointerdown', (e) => { ini = [e.clientX, e.clientY]; placa.setPointerCapture(e.pointerId); placa.style.zIndex = String(Date.now() % 1e6) })
+    placa.addEventListener('pointermove', (e) => { if (!ini) return; mover(e.clientX - ini[0], e.clientY - ini[1]); ini = [e.clientX, e.clientY] })
+    placa.addEventListener('pointerup', () => (ini = null))
+    placa.addEventListener('keydown', (e) => {
+      const passo = e.shiftKey ? 40 : 12
+      const d = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, -passo], ArrowDown: [0, passo] }[e.key]
+      if (d) { e.preventDefault(); mover(...d) }
+    })
+  })
+
+  // ---------- Componentes vivos ----------
+  const btn = $('#btn-demo')
+  btn.addEventListener('click', () => {
+    if (btn.dataset.status) return
+    btn.dataset.status = 'loading'; btn.disabled = true; btn.setAttribute('aria-busy', 'true')
+    $('span', btn).textContent = 'Salvando'
+    setTimeout(() => { btn.dataset.status = 'success'; btn.removeAttribute('aria-busy'); $('span', btn).textContent = 'Salvo' }, 1400)
+    setTimeout(() => { delete btn.dataset.status; btn.disabled = false; $('span', btn).textContent = 'Salvar alterações' }, 3200)
+  })
+
+  const email = $('#email'), campo = $('#campo-email'), msg = $('#email-msg')
+  const validar = (final) => {
+    const v = email.value.trim()
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+    delete campo.dataset.error; delete campo.dataset.valid; email.removeAttribute('aria-invalid')
+    if (!v) { msg.textContent = 'Digite um e-mail para ver os estados.'; return }
+    if (ok) { campo.dataset.valid = ''; msg.textContent = 'Tudo certo com o e-mail.'; return }
+    if (final) { campo.dataset.error = ''; email.setAttribute('aria-invalid', 'true'); msg.textContent = 'Falta o domínio. Use o formato nome@empresa.com.' }
+    else msg.textContent = 'Continue digitando.'
+  }
+  email.addEventListener('input', () => validar(false))
+  email.addEventListener('blur', () => validar(true))
+
+  const controle = $('#progresso-controle'), barra = $('#progresso')
+  controle.addEventListener('input', () => {
+    const v = Number(controle.value)
+    barra.firstElementChild.style.width = v + '%'
+    barra.setAttribute('aria-valuenow', v)
+    v >= 100 ? (barra.dataset.done = '') : delete barra.dataset.done
+    $('#progresso-rotulo').textContent = v >= 100 ? 'Trilha Primeiros passos concluída' : `Trilha Primeiros passos, ${v}%`
+  })
+
+  document.querySelectorAll('.cartoes-demo .glass-card').forEach((c, _, todos) => c.addEventListener('click', () => {
+    todos.forEach((o) => { o.dataset.on = String(o === c); o.setAttribute('aria-checked', String(o === c)) })
+  }))
+
+  document.querySelectorAll('.copiar').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent) } catch {}
+    b.textContent = 'Copiado'
+    setTimeout(() => (b.textContent = 'Copiar'), 1200)
+  }))
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "@autoverso/design-system",
+  "version": "1.0.0",
+  "description": "Cores, tipos, vidro, movimento, componentes e marca do Autoverso. Fonte única para o hub, a Máquina de Conteúdo e tudo que vier.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "files": ["dist", "css", "brand", "fonts", "tokens"],
+  "exports": {
+    ".": { "types": "./dist/tokens.d.ts", "default": "./dist/tokens.js" },
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./autoverso.css": "./css/autoverso.css",
+    "./brand/*": "./brand/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "prepare": "node scripts/build.mjs"
+  }
+}

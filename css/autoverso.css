@@ -1,0 +1,336 @@
+/*
+ * Autoverso Design System: base, vidro e componentes em CSS puro.
+ * Funciona sem framework. No hub (Tailwind v4), importe dist/tailwind.css e use as mesmas classes de vidro.
+ *
+ * As receitas de vidro são as mesmas do hub (src/index.css): mudou lá, muda aqui, e vice-versa.
+ */
+@import "../dist/tokens.css";
+
+/* ---------- Fontes: servidas pelo próprio site, só o conjunto latino ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/sora-latin.woff2") format("woff2");
+}
+/* A fonte do sistema ajustada às medidas destas: o texto não pula quando a fonte chega. */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 106.48%; ascent-override: 91.1%; descent-override: 22.54%; line-gap-override: 0%; }
+@font-face { font-family: "Sora Fallback"; src: local("Arial"); size-adjust: 106.21%; ascent-override: 91.33%; descent-override: 27.31%; line-gap-override: 0%; }
+
+/* ---------- Papéis semânticos ---------- */
+:root {
+  --surface: var(--color-obsidiana);
+  --surface-raised: color-mix(in srgb, var(--color-marfim) 4%, var(--color-obsidiana));
+  --on-surface: var(--color-marfim);
+  --on-surface-muted: var(--color-mineral-quente);
+  --border: color-mix(in srgb, var(--color-azul-ardosia) 55%, transparent);
+  --accent: var(--color-violeta-profundo);
+  --on-accent: var(--color-marfim);
+  --accent-soft: var(--color-violeta-brilhante);
+  --focus: var(--color-violeta-brilhante);
+  --danger: var(--color-violeta-brilhante);
+  --success: var(--color-ciano-suave);
+  color-scheme: dark;
+}
+html[data-tema='claro'] { color-scheme: light; }
+
+/* ---------- Base ---------- */
+.av {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-corpo);
+  line-height: var(--text-corpo--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+.av :is(h1, h2, h3, h4) { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+.av-titulo-1 { font: 600 var(--text-titulo-1) / var(--text-titulo-1--line-height) var(--font-display); letter-spacing: var(--text-titulo-1--letter-spacing); }
+.av-titulo-2 { font: 600 var(--text-titulo-2) / var(--text-titulo-2--line-height) var(--font-display); letter-spacing: var(--text-titulo-2--letter-spacing); }
+.av-titulo-3 { font: 600 var(--text-titulo-3) / var(--text-titulo-3--line-height) var(--font-display); letter-spacing: var(--text-titulo-3--letter-spacing); }
+.av-titulo-4 { font: 600 var(--text-titulo-4) / var(--text-titulo-4--line-height) var(--font-display); letter-spacing: var(--text-titulo-4--letter-spacing); }
+.av-apoio { font-size: var(--text-apoio); line-height: var(--text-apoio--line-height); color: var(--on-surface-muted); }
+.av-legenda { font-size: var(--text-legenda); line-height: var(--text-legenda--line-height); color: var(--on-surface-muted); }
+
+/* ---------- Vidro ----------
+ * Um só vidro, em três cantos: .glass-panel (32px), .glass-card (16px), .glass-input (10px).
+ * Escuro translúcido com um pouco de marfim, fio fino, reflexo de 1px no topo, desfoque do que passa atrás. */
+.glass-panel,
+.glass-card,
+.glass-input {
+  border: 1px solid color-mix(in srgb, var(--color-marfim) 10%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-marfim) 5%, transparent), color-mix(in srgb, var(--color-marfim) 2%, transparent));
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+}
+.glass-panel { border-radius: var(--radius-panel); box-shadow: var(--shadow-panel); }
+.glass-card { border-radius: var(--radius-card); transition: border-color var(--duration-rapida), transform var(--duration-rapida); }
+.glass-input { border-radius: var(--radius-input); transition: border-color var(--duration-rapida); }
+/* Só o que se clica reage ao mouse. */
+:is(a, button, label).glass-card:hover,
+.glass-card[data-interactive]:hover { border-color: color-mix(in srgb, var(--color-marfim) 22%, transparent); }
+:is(a, button).glass-card:hover,
+.glass-card[data-interactive]:hover { transform: translateY(-2px); }
+.glass-card[data-on='true'] {
+  border-color: color-mix(in srgb, var(--color-violeta-brilhante) 70%, transparent);
+  background: linear-gradient(135deg, rgb(107 70 255 / 0.3), rgb(107 70 255 / 0.1));
+}
+.glass-input:hover { border-color: color-mix(in srgb, var(--color-marfim) 22%, transparent); }
+.glass-input:focus-within { border-color: var(--color-violeta-brilhante); }
+
+/* Controles: placa um pouco mais clara, desfoque curto. */
+.glass {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-marfim) 7%, transparent), color-mix(in srgb, var(--color-marfim) 2.5%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-marfim) 10%, transparent), 0 14px 30px -20px rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(var(--blur-control)) saturate(140%);
+  backdrop-filter: blur(var(--blur-control)) saturate(140%);
+}
+
+/* O vidro violeta: a ação principal. */
+.glass-accent {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-violeta-profundo) 82%, var(--color-marfim)),
+    var(--color-violeta-profundo) 55%,
+    color-mix(in srgb, var(--color-violeta-profundo) 88%, var(--color-obsidiana)));
+  box-shadow: var(--shadow-accent);
+}
+
+/* ---------- Botão em pílula ----------
+ * .av-btn + .av-btn--ghost | .av-btn--quiet (sem modificador = principal), .av-btn--sm | .av-btn--lg.
+ * Sem seta: o texto diz o que acontece. data-status="loading" | "success". */
+.av-btn {
+  --h: var(--size-control-md);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--h);
+  padding: 0 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-marfim) 15%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-marfim);
+  font: 500 var(--text-apoio) / 1 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-rapida), color var(--duration-rapida), filter var(--duration-rapida), translate var(--duration-rapida), box-shadow var(--duration-rapida);
+}
+.av-btn:not(.av-btn--ghost, .av-btn--quiet) {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-violeta-profundo) 82%, var(--color-marfim)),
+    var(--color-violeta-profundo) 55%,
+    color-mix(in srgb, var(--color-violeta-profundo) 88%, var(--color-obsidiana)));
+  box-shadow: var(--shadow-accent);
+}
+.av-btn:not(.av-btn--ghost, .av-btn--quiet):hover:not(:disabled) { filter: brightness(1.1); box-shadow: var(--shadow-accent), var(--shadow-accent-hover); }
+.av-btn:active:not(:disabled) { translate: 0 1px; }
+.av-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.av-btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.av-btn[data-status]:disabled { opacity: 1; cursor: default; }
+
+.av-btn--ghost {
+  background: color-mix(in srgb, var(--color-marfim) 6%, transparent);
+  color: var(--on-surface);
+  border-color: color-mix(in srgb, var(--color-marfim) 14%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.av-btn--ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--color-marfim) 12%, transparent); }
+.av-btn--quiet { background: transparent; border-color: transparent; color: var(--on-surface-muted); }
+.av-btn--quiet:hover:not(:disabled) { background: color-mix(in srgb, var(--color-marfim) 5%, transparent); color: var(--on-surface); }
+
+.av-btn--sm { --h: var(--size-control-sm); padding: 0 1rem; font-size: var(--text-legenda); }
+.av-btn--lg { --h: var(--size-control-lg); padding: 0 1.75rem; font-size: var(--text-corpo); gap: 0.625rem; }
+/* Alvo mínimo de 44px em tela de toque. */
+@media (pointer: coarse) { .av-btn--sm { --h: var(--size-control-md); } }
+
+/* Reflexo que atravessa o botão principal no hover. */
+.av-btn:not(.av-btn--ghost, .av-btn--quiet)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -30%;
+  width: 25%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.av-btn:not(.av-btn--ghost, .av-btn--quiet):hover:not(:disabled)::before { opacity: 1; animation: av-sheen 0.9s var(--ease-entrada); }
+/* Carregando: a linha de luz corre pela base. */
+.av-btn[data-status='loading']::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 33%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-marfim), transparent);
+  animation: av-run 1.1s linear infinite;
+}
+.av-btn .av-btn__check { display: none; width: 1.15em; height: 1.15em; }
+.av-btn[data-status='success'] .av-btn__check { display: block; animation: av-pop 0.45s var(--ease-mola) both; }
+
+/* ---------- Campo em pílula com rótulo flutuante ----------
+ * <div class="av-field"><input id placeholder=" "><label for>Rótulo</label></div><p class="av-field__msg"> */
+.av-field {
+  position: relative;
+  height: var(--size-control-lg);
+  border: 1px solid color-mix(in srgb, var(--color-marfim) 12%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-marfim) 5%, transparent);
+  -webkit-backdrop-filter: blur(var(--blur-field));
+  backdrop-filter: blur(var(--blur-field));
+  transition: border-color var(--duration-media);
+  cursor: text;
+}
+.av-field:hover { border-color: color-mix(in srgb, var(--color-marfim) 25%, transparent); }
+.av-field:focus-within { border-color: var(--color-violeta-brilhante); }
+.av-field[data-error] { border-color: color-mix(in srgb, var(--danger) 80%, transparent); }
+.av-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 1.25rem 2.5rem 0.25rem 1.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--on-surface);
+  caret-color: var(--color-violeta-brilhante);
+  font: 400 var(--text-destaque) / 1 var(--font-sans);
+  outline: none;
+}
+.av-field input::placeholder { color: transparent; }
+.av-field label {
+  position: absolute;
+  top: 50%;
+  left: 1.5rem;
+  transform-origin: left;
+  translate: 0 -50%;
+  color: var(--on-surface-muted);
+  font-size: 0.9375rem;
+  pointer-events: none;
+  transition: top var(--duration-rapida) ease-out, scale var(--duration-rapida) ease-out, color var(--duration-rapida);
+}
+.av-field input:focus + label,
+.av-field input:not(:placeholder-shown) + label { top: 1.05rem; scale: 0.74; }
+.av-field input:focus + label { color: var(--color-violeta-brilhante); }
+.av-field__ok {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: 1rem;
+  height: 1rem;
+  translate: 0 -50%;
+  color: var(--success);
+  opacity: 0;
+  transition: opacity var(--duration-media);
+}
+.av-field[data-valid]:not([data-error]) .av-field__ok { opacity: 1; }
+.av-field__msg { min-height: 1.25rem; margin: 0.5rem 0 0; padding: 0 1.5rem; font-size: var(--text-legenda); color: var(--on-surface-muted); }
+.av-field[data-error] + .av-field__msg { color: var(--danger); }
+/* Erro nunca só pela cor: um ícone de alerta antes da mensagem. */
+.av-field[data-error] + .av-field__msg::before {
+  content: "";
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.375rem;
+  vertical-align: -0.125rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Interruptor ---------- */
+.av-switch { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--on-surface-muted); font-size: var(--text-apoio); cursor: pointer; user-select: none; }
+.av-switch:hover { color: var(--on-surface); }
+.av-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.av-switch__trilho {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-marfim) 15%, transparent);
+  border-radius: var(--radius-pill);
+  transition: background var(--duration-media), border-color var(--duration-media);
+}
+.av-switch__trilho::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  translate: 0 -50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--color-marfim) 55%, color-mix(in srgb, var(--color-violeta-brilhante) 35%, var(--color-marfim)));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.45), inset 0 -1px 1px rgb(0 0 0 / 0.12);
+  transition: translate var(--duration-media) var(--ease-deslize);
+}
+.av-switch input:checked + .av-switch__trilho { border-color: color-mix(in srgb, var(--color-marfim) 20%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--color-violeta-profundo) 82%, var(--color-marfim)), var(--color-violeta-profundo) 55%, color-mix(in srgb, var(--color-violeta-profundo) 88%, var(--color-obsidiana))); box-shadow: var(--shadow-accent); }
+.av-switch input:checked + .av-switch__trilho::after { translate: 1.25rem -50%; }
+.av-switch input:focus-visible + .av-switch__trilho { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Caixa de seleção ---------- */
+.av-check { display: inline-flex; align-items: flex-start; gap: 0.75rem; color: var(--on-surface-muted); font-size: var(--text-apoio); cursor: pointer; user-select: none; }
+.av-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.av-check__caixa {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 1px;
+  border: 1px solid color-mix(in srgb, var(--color-marfim) 15%, transparent);
+  border-radius: var(--radius-check);
+  transition: background var(--duration-rapida), border-color var(--duration-rapida);
+}
+.av-check__caixa svg { width: 0.875rem; height: 0.875rem; color: var(--color-marfim); opacity: 0; transition: opacity var(--duration-rapida); }
+.av-check input:checked + .av-check__caixa { border-color: color-mix(in srgb, var(--color-marfim) 20%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--color-violeta-profundo) 82%, var(--color-marfim)), var(--color-violeta-profundo) 55%, color-mix(in srgb, var(--color-violeta-profundo) 88%, var(--color-obsidiana))); box-shadow: var(--shadow-accent); }
+.av-check input:checked + .av-check__caixa svg { opacity: 1; }
+.av-check input:focus-visible + .av-check__caixa { outline: 2px solid var(--focus); outline-offset: 2px; }
+.av-check input[aria-invalid='true'] + .av-check__caixa { border-color: color-mix(in srgb, var(--danger) 80%, transparent); }
+
+/* ---------- Progresso: violeta em andamento, ciano no fim ---------- */
+.av-progress { height: 0.25rem; overflow: hidden; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-marfim) 8%, transparent); }
+.av-progress > span { display: block; height: 100%; border-radius: inherit; background: var(--color-violeta-brilhante); transition: width var(--duration-lenta) var(--ease-desenho), background-color var(--duration-lenta); }
+.av-progress[data-done] > span { background: var(--color-ciano-suave); }
+
+/* ---------- Tema claro: as cores trocam de papel (variáveis em dist/tokens.css) ---------- */
+html[data-tema='claro'] .glass-panel,
+html[data-tema='claro'] .glass-card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.78));
+  border-color: rgb(27 22 38 / 0.08);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 18px 40px -28px rgb(27 22 38 / 0.35);
+}
+html[data-tema='claro'] .glass-panel .glass-card { background: rgb(27 22 38 / 0.03); box-shadow: none; }
+html[data-tema='claro'] :is(.glass-input, .av-field) { background: #fff; }
+/* Sobre o violeta, o texto segue branco nos dois temas. */
+html[data-tema='claro'] :is(.glass-accent, .av-btn:not(.av-btn--ghost, .av-btn--quiet)) { color: #fff; }
+
+/* ---------- Movimento ---------- */
+@keyframes av-sheen { from { transform: translateX(0) skewX(-14deg); } to { transform: translateX(520%) skewX(-14deg); } }
+@keyframes av-run { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes av-pop { from { scale: 0.4; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes av-page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Troca de tela: só o conteúdo novo entra. `backwards` e não `both`, para não deixar transform e quebrar os fixos. */
+.av-page-enter { animation: av-page-enter 0.45s var(--ease-entrada) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .av *, .av *::before, .av *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* No claro a esfera do interruptor continua clara (o marfim virou tinta). */
+html[data-tema='claro'] .av-switch__trilho::after { background: radial-gradient(circle at 35% 30%, #fff, #fbf7f2 55%, #e4dcf9); }

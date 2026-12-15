@@ -1,0 +1,41 @@
+name: Tokens e site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Referências inteiras e contraste AA dos pares de texto nos dois temas.
+      - run: node scripts/check.mjs
+      - run: node scripts/build.mjs
+      # dist/ entra no repositório (o pacote é instalado direto do GitHub): precisa estar em dia com os tokens.
+      - name: dist em dia com os tokens
+        run: git diff --exit-code -- dist brand || (echo "Rode npm run build e envie dist/ junto." && exit 1)
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    needs: checar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
